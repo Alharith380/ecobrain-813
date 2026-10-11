@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{954CBE92-98D6-4E7D-96EB-343CB739971C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EcoBrain.Domain", "src\EcoBrain.Domain\EcoBrain.Domain.csproj", "{BBA4391E-73D0-4DC7-A881-14378B699723}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EcoBrain.Application", "src\EcoBrain.Application\EcoBrain.Application.csproj", "{FDA31981-77AA-4E86-ABA3-5B47270147DB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EcoBrain.Infrastructure", "src\EcoBrain.Infrastructure\EcoBrain.Infrastructure.csproj", "{142F7D42-1ABB-44D5-955A-3DC3EE374DB0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EcoBrain.Api", "src\EcoBrain.Api\EcoBrain.Api.csproj", "{88FDDB2B-F8E2-4E34-AE3A-68269A795375}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EcoBrain.Guardrails.Tests", "src\EcoBrain.Guardrails.Tests\EcoBrain.Guardrails.Tests.csproj", "{A38C8838-1EFC-42BD-B5E8-3E8390C55D49}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BBA4391E-73D0-4DC7-A881-14378B699723}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBA4391E-73D0-4DC7-A881-14378B699723}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBA4391E-73D0-4DC7-A881-14378B699723}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBA4391E-73D0-4DC7-A881-14378B699723}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FDA31981-77AA-4E86-ABA3-5B47270147DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FDA31981-77AA-4E86-ABA3-5B47270147DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FDA31981-77AA-4E86-ABA3-5B47270147DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FDA31981-77AA-4E86-ABA3-5B47270147DB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{142F7D42-1ABB-44D5-955A-3DC3EE374DB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{142F7D42-1ABB-44D5-955A-3DC3EE374DB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{142F7D42-1ABB-44D5-955A-3DC3EE374DB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{142F7D42-1ABB-44D5-955A-3DC3EE374DB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88FDDB2B-F8E2-4E34-AE3A-68269A795375}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88FDDB2B-F8E2-4E34-AE3A-68269A795375}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88FDDB2B-F8E2-4E34-AE3A-68269A795375}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88FDDB2B-F8E2-4E34-AE3A-68269A795375}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A38C8838-1EFC-42BD-B5E8-3E8390C55D49}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A38C8838-1EFC-42BD-B5E8-3E8390C55D49}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A38C8838-1EFC-42BD-B5E8-3E8390C55D49}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A38C8838-1EFC-42BD-B5E8-3E8390C55D49}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{BBA4391E-73D0-4DC7-A881-14378B699723} = {954CBE92-98D6-4E7D-96EB-343CB739971C}
+		{FDA31981-77AA-4E86-ABA3-5B47270147DB} = {954CBE92-98D6-4E7D-96EB-343CB739971C}
+		{142F7D42-1ABB-44D5-955A-3DC3EE374DB0} = {954CBE92-98D6-4E7D-96EB-343CB739971C}
+		{88FDDB2B-F8E2-4E34-AE3A-68269A795375} = {954CBE92-98D6-4E7D-96EB-343CB739971C}
+		{A38C8838-1EFC-42BD-B5E8-3E8390C55D49} = {954CBE92-98D6-4E7D-96EB-343CB739971C}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\EcoBrain.Domain\EcoBrain.Domain.csproj" />
+    <ProjectReference Include="..\EcoBrain.Application\EcoBrain.Application.csproj" />
+    <ProjectReference Include="..\EcoBrain.Infrastructure\EcoBrain.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

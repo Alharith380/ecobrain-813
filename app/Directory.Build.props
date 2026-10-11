@@ -1,0 +1,27 @@
+<Project>
+
+  <!--
+    Shared build settings for every project in the EcoBrain solution.
+
+    Nullable is enabled because the single most important guarantee this codebase
+    makes is that "we do not know" survives the trip from Python to the browser.
+    A nullable reference type cannot be silently defaulted, so a renamed JSON key
+    becomes a build-time or deserialisation-time error instead of a `null` that
+    renders as a legitimate-looking empty cell.
+
+    TreatWarningsAsErrors is on for the same reason: a warning here is usually a
+    sign that something optional has been made to look definite.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+</Project>

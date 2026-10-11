@@ -1,0 +1,390 @@
+/*
+ * Visual language for this application.
+ *
+ * The palette is built around one decision: absence must never look like presence.
+ * A missing measurement, an unavailable instrument and a genuine negative finding
+ * all have to be distinguishable at a glance, because in this project the most
+ * important results ARE absences -- no quantified emission, no detected vegetation
+ * change, no observed tree count.
+ *
+ *   measured / present   -- confident teal
+ *   derived              -- slate
+ *   illustrative/assumed -- amber, always paired with the word
+ *   unavailable          -- dashed outline, no fill, never a number
+ *   refusal              -- red, used for "we declined to do this"
+ *
+ * No colour here is used to suggest value, gain or approval.
+ */
+
+:root {
+  --bg: #0b1015;
+  --bg-panel: #121a22;
+  --bg-panel-2: #18232d;
+  --bg-inset: #0d141a;
+  --line: #24323f;
+  --line-strong: #35485a;
+
+  --ink: #e6edf3;
+  --ink-dim: #9fb0c0;
+  --ink-faint: #6b7f90;
+
+  --measured: #2dd4bf;
+  --measured-dim: #0f766e;
+  --derived: #7dd3fc;
+  --reported: #a78bfa;
+  --assumed: #fbbf24;
+  --assumed-dim: #78550a;
+  --absent: #4b5f70;
+  --refusal: #f87171;
+  --refusal-dim: #7f1d1d;
+  --blocked: #fb923c;
+
+  --mono: 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--derived); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- shell -- */
+
+.shell { display: flex; flex-direction: column; min-height: 100%; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 16, 21, 0.97);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.topbar-inner {
+  max-width: 1680px; margin: 0 auto; padding: 10px 24px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+
+.brand { font-weight: 650; letter-spacing: -0.01em; font-size: 15px; white-space: nowrap; }
+.brand span { color: var(--ink-faint); font-weight: 400; margin-left: 8px; font-size: 12px; }
+
+.nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a {
+  padding: 5px 11px; border-radius: 6px; color: var(--ink-dim);
+  font-size: 13px; border: 1px solid transparent;
+}
+.nav a:hover { background: var(--bg-panel-2); color: var(--ink); text-decoration: none; }
+.nav a.active {
+  background: var(--bg-panel-2); color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.main { flex: 1; max-width: 1680px; width: 100%; margin: 0 auto; padding: 20px 24px 72px; }
+
+/* ------------------------------------------------------------- statuses -- */
+
+.statusbar {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  padding: 8px 12px; margin-bottom: 18px;
+  background: var(--bg-panel); border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.statusbar .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em;
+  color: var(--ink-faint); margin-right: 2px;
+}
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em;
+  border: 1px solid; white-space: nowrap;
+}
+.pill.blocked { color: var(--blocked); border-color: var(--blocked); background: rgba(251,146,60,0.09); }
+.pill.refusal { color: var(--refusal); border-color: var(--refusal); background: rgba(248,113,113,0.09); }
+.pill.assumed { color: var(--assumed); border-color: var(--assumed); background: rgba(251,191,36,0.10); }
+.pill.measured { color: var(--measured); border-color: var(--measured); background: rgba(45,212,191,0.10); }
+.pill.absent   { color: var(--absent); border-color: var(--absent); background: transparent; border-style: dashed; }
+.pill.plain    { color: var(--ink-dim); border-color: var(--line-strong); background: var(--bg-panel-2); }
+
+/* -------------------------------------------------------------- panels --- */
+
+.panel {
+  background: var(--bg-panel); border: 1px solid var(--line);
+  border-radius: 10px; margin-bottom: 16px; overflow: hidden;
+}
+
+.panel-head {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  padding: 12px 16px; border-bottom: 1px solid var(--line);
+  background: var(--bg-panel-2);
+}
+.panel-num {
+  font-family: var(--mono); font-size: 11px; color: var(--ink-faint);
+  border: 1px solid var(--line-strong); border-radius: 4px;
+  padding: 1px 6px; flex-shrink: 0;
+}
+.panel-title { font-weight: 650; font-size: 14.5px; letter-spacing: -0.005em; }
+.panel-note { color: var(--ink-faint); font-size: 12px; flex: 1; min-width: 200px; }
+.panel-body { padding: 16px; }
+
+/* -------------------------------------------------------------- figures -- */
+
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px;
+           background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+
+.figure { background: var(--bg-panel); padding: 12px 14px; }
+.figure-label {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--ink-faint); margin-bottom: 5px; display: block;
+}
+.figure-value { font-family: var(--mono); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.figure-value.absent { color: var(--absent); font-size: 13px; font-weight: 500; font-style: italic; }
+.figure-unit { font-size: 11px; color: var(--ink-faint); margin-left: 4px; font-family: var(--sans); }
+.figure-sub { font-size: 11px; color: var(--ink-faint); margin-top: 4px; }
+
+.figure.is-measured .figure-value { color: var(--measured); }
+.figure.is-assumed  .figure-value { color: var(--assumed); }
+.figure.is-refused  .figure-value { color: var(--refusal); }
+
+/* --------------------------------------------------------------- prose --- */
+
+.prose { color: var(--ink-dim); font-size: 13px; max-width: 88ch; }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose code { background: var(--bg-inset); padding: 1px 5px; border-radius: 3px; font-size: 12px; color: var(--derived); }
+
+.note {
+  font-size: 12.5px; color: var(--ink-dim); background: var(--bg-inset);
+  border-left: 2px solid var(--line-strong); padding: 9px 13px; border-radius: 0 6px 6px 0;
+  margin: 10px 0;
+}
+.note.assumed { border-left-color: var(--assumed); }
+.note.refusal { border-left-color: var(--refusal); }
+.note.measured { border-left-color: var(--measured); }
+
+.kv { display: grid; grid-template-columns: minmax(160px, auto) 1fr; gap: 5px 16px; font-size: 12.5px; }
+.kv dt { color: var(--ink-faint); }
+.kv dd { margin: 0; color: var(--ink-dim); font-family: var(--mono); font-size: 12px; word-break: break-word; }
+
+/* --------------------------------------------------------------- tables -- */
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+thead th {
+  text-align: left; padding: 9px 11px; background: var(--bg-panel-2);
+  color: var(--ink-faint); font-size: 10.5px; text-transform: uppercase;
+  letter-spacing: 0.07em; font-weight: 600; border-bottom: 1px solid var(--line);
+  white-space: nowrap; position: sticky; top: 0;
+}
+tbody td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--bg-panel-2); }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.absent { color: var(--absent); font-style: italic; font-family: var(--sans); font-size: 11.5px; }
+tfoot td { padding: 9px 11px; background: var(--bg-panel-2); font-weight: 650; border-top: 1px solid var(--line-strong); }
+
+/* --------------------------------------------------------------- chips --- */
+
+.chip {
+  display: inline-block; padding: 1px 7px; border-radius: 4px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.03em;
+  border: 1px solid; white-space: nowrap;
+}
+.chip.measured    { color: var(--measured); border-color: var(--measured-dim); background: rgba(45,212,191,0.08); }
+.chip.derived     { color: var(--derived); border-color: #1e4a5f; background: rgba(125,211,252,0.07); }
+.chip.reported    { color: var(--reported); border-color: #4c3080; background: rgba(167,139,250,0.08); }
+.chip.assumed     { color: var(--assumed); border-color: var(--assumed-dim); background: rgba(251,191,36,0.08); }
+.chip.illustrative{ color: var(--assumed); border-color: var(--assumed-dim); background: rgba(251,191,36,0.08); }
+.chip.absent      { color: var(--absent); border-color: var(--absent); border-style: dashed; background: transparent; }
+.chip.refusal     { color: var(--refusal); border-color: var(--refusal-dim); background: rgba(248,113,113,0.08); }
+.chip.neutral     { color: var(--ink-dim); border-color: var(--line-strong); background: var(--bg-panel-2); }
+
+.chip-row { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+
+/* ------------------------------------------------------------ refusals -- */
+
+.refusals { display: flex; flex-direction: column; gap: 7px; }
+.refusal-row {
+  display: grid; grid-template-columns: 20px 1fr; gap: 9px;
+  font-size: 12.5px; padding: 9px 11px;
+  background: rgba(248,113,113,0.05); border: 1px solid rgba(248,113,113,0.22);
+  border-radius: 6px;
+}
+.refusal-mark { color: var(--refusal); font-weight: 700; text-align: center; }
+.refusal-what { color: var(--ink); font-weight: 600; }
+.refusal-why { color: var(--ink-dim); margin-top: 2px; }
+.refusal-ev { color: var(--ink-faint); font-family: var(--mono); font-size: 11px; margin-top: 3px; }
+
+/* -------------------------------------------------------------- banner --- */
+
+.banner {
+  padding: 13px 16px; border-radius: 8px; margin-bottom: 16px;
+  border: 1px solid var(--refusal-dim); background: rgba(248,113,113,0.06);
+}
+.banner-title { font-weight: 650; color: var(--refusal); font-size: 13px; margin-bottom: 5px; }
+.banner-body { font-size: 12.5px; color: var(--ink-dim); }
+.banner-body code { background: var(--bg-inset); padding: 1px 5px; border-radius: 3px; }
+
+/* --------------------------------------------------------------- misc ---- */
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.spacer { flex: 1; }
+.muted { color: var(--ink-faint); }
+.small { font-size: 11.5px; }
+.right { text-align: right; }
+
+.hash { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); word-break: break-all; }
+
+.section-intro { color: var(--ink-dim); font-size: 13px; margin-bottom: 16px; max-width: 92ch; }
+
+.loading, .error-box {
+  padding: 28px; text-align: center; color: var(--ink-faint);
+  border: 1px dashed var(--line-strong); border-radius: 10px;
+}
+.error-box { color: var(--refusal); border-color: var(--refusal-dim); text-align: left; }
+.error-box pre { white-space: pre-wrap; font-size: 11.5px; color: var(--ink-dim); margin: 8px 0 0; }
+
+.footer {
+  border-top: 1px solid var(--line); padding: 18px 24px;
+  font-size: 11.5px; color: var(--ink-faint); text-align: center;
+}
+/* ===========================================================================
+   Map. Data discovery, not calculation.
+   The imagery is context; every figure on this page arrives from the API. The
+   dark base colour under the tiles is chosen so the overlay and the markers stay
+   legible if the tiles never arrive, which is the state a demo without internet
+   will find itself in.
+   =========================================================================== */
+
+.map-page { display: flex; flex-direction: column; gap: 16px; }
+
+.map-host {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #0a0f14;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.map-host--noimagery {
+  background:
+    repeating-linear-gradient(0deg, #0d141a 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, #0d141a 0 1px, transparent 1px 48px),
+    #0a0f14;
+}
+
+.map-tile {
+  position: absolute;
+  width: 256px; height: 256px;
+  pointer-events: none;
+  opacity: 0.82;
+}
+
+.map-clickplane { position: absolute; inset: 0; }
+
+.map-overlay { position: absolute; inset: 0; pointer-events: none; }
+
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 26px; height: 26px;
+  padding: 0;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgba(11, 16, 21, 0.86);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid; place-items: center;
+  z-index: 3;
+}
+.map-pin--measured_facility { width: 32px; height: 32px; }
+.map-pin--restoration_site { border-radius: 4px; }
+.map-pin--environmental_asset {
+  border-radius: 2px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: transparent;
+}
+.map-pin--environmental_asset .map-pin-id { transform: rotate(-45deg); }
+.map-pin.is-selected { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14); z-index: 4; }
+.map-pin-id { font-size: 10px; font-family: var(--mono); line-height: 1; }
+
+.map-controls {
+  position: absolute; top: 10px; right: 10px;
+  display: flex; flex-direction: column; gap: 4px; z-index: 5;
+}
+.map-controls button {
+  min-width: 34px; height: 30px; padding: 0 8px;
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  background: rgba(18, 26, 34, 0.92); color: var(--ink);
+  font-size: 13px; cursor: pointer;
+}
+.map-controls button:hover:not(:disabled) { border-color: var(--measured); }
+.map-controls button:disabled { opacity: 0.4; cursor: default; }
+
+.map-attribution {
+  position: absolute; bottom: 6px; right: 10px; z-index: 5;
+  font-size: 10px; color: var(--ink-faint);
+  background: rgba(11, 16, 21, 0.7); padding: 2px 6px; border-radius: 4px;
+}
+
+.map-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.map-legend-row {
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 9px;
+  border: 1px solid var(--line); border-radius: 7px;
+  background: var(--bg-inset); color: var(--ink-dim);
+  font-size: 11.5px; cursor: pointer; text-align: left;
+}
+.map-legend-row:hover { border-color: var(--line-strong); }
+.map-legend-row.is-selected { border-color: var(--measured); color: var(--ink); }
+.map-legend-row .map-pin-id {
+  width: 17px; height: 17px; border: 1.5px solid var(--line-strong);
+  border-radius: 50%; display: grid; place-items: center; flex: none;
+}
+
+.map-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; align-items: start; }
+
+.panel--refused { border-color: var(--refusal-dim); }
+.panel--refused .panel-num { color: var(--refusal); }
+
+.notice {
+  border: 1px solid var(--assumed-dim); background: rgba(251, 191, 36, 0.08);
+  border-radius: 8px; padding: 10px 12px; margin: 0 0 12px;
+  font-size: 12px; color: var(--assumed);
+}
+.notice--refused { border-color: var(--refusal-dim); background: rgba(248, 113, 113, 0.09); color: var(--refusal); }
+.notice--refused p { color: var(--ink-dim); }
+
+.headline-ar { font-size: 17px; font-weight: 650; margin: 0 0 10px; direction: rtl; }
+
+.sub {
+  margin: 18px 0 8px; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.07em; color: var(--ink-faint); font-weight: 600;
+}
+
+.btn-ghost {
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  background: transparent; color: var(--ink-dim);
+  font-size: 11px; padding: 3px 9px; cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--measured); color: var(--ink); }
