@@ -57,7 +57,7 @@ npm --prefix app\web run dev                  # UI on http://localhost:5173
 
 Open http://localhost:5173 with the API running. The two ports come from
 checked-in config, so nothing needs to be set by hand. The tests are one
-command:
+command (they run against the real artifacts in `data/`, so they need the pipeline output and are not run in CI, which only builds the solution and the web client):
 
 ```powershell
 dotnet test app\EcoBrain.sln
