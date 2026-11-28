@@ -1,5 +1,7 @@
 # EcoBrain 813
 
+[![CI](https://github.com/Alharith380/ecobrain-813/actions/workflows/ci.yml/badge.svg)](https://github.com/Alharith380/ecobrain-813/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A proof of concept that follows a methane emission from the moment a satellite
 sees it to the moment someone checks — with independent imagery — whether the
 promised planting actually happened. It was built for the Arab Youth Space
@@ -78,3 +80,7 @@ service life — are allowed to live. A test enforces this by reading the ledger
 and then scanning every C# file for those numbers, because the moment the
 display copy becomes the source, nobody can tell which one is right.
 
+
+## License
+
+The code in this repository is released under the MIT license — see [LICENSE](LICENSE). The folder `813-hyperspectral-hackathon/` is starter material supplied by the 813 Challenge organisers and is **not** covered by this license; refer to the organisers for its terms.

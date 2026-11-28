@@ -1,0 +1,4 @@
+# The starter material shipped by the challenge organisers is not part of this project's code:
+# keep it out of GitHub's language statistics.
+813-hyperspectral-hackathon/** linguist-vendored
+*.ipynb linguist-vendored
